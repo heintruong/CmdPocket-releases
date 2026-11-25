@@ -1,8 +1,12 @@
 # CmdPocket
 
+<img src="media/popover.png" alt="Bảng CmdPocket trên thanh menu" width="300" align="right">
+
 App menu bar gọn nhẹ cho macOS: 5 tiện ích hay dùng trong một icon, nghỉ là không tốn CPU (0.0 %).
 Giao diện tiếng Việt (tiếng Anh khi ngôn ngữ hệ thống không phải tiếng Việt). Mỗi module bật/tắt riêng;
 module tắt thì không tốn gì và phím tắt của nó trả lại cho hệ thống.
+
+**[⬇ Tải bản mới nhất](../../releases/latest)** · macOS 14+ · Apple Silicon · 1.2 MB · miễn phí
 
 | Module | Làm gì |
 |---|---|
@@ -11,6 +15,27 @@ module tắt thì không tốn gì và phím tắt của nó trả lại cho h�
 | Finder | ⌘X cắt file, ⌘V chuyển vào thư mục đang mở. |
 | Chụp màn hình | Chọn vùng, chú thích (bút, mũi tên, khung, chữ, làm mờ), ⌘C chép PNG / ⌘S lưu. |
 | Giữ máy thức | Giữ màn hình sáng; giữ máy chạy khi gập nắp (kể cả không cắm màn ngoài). |
+
+<br clear="right">
+
+## Xem nhanh
+
+**Chia cột rồi xếp chồng phần còn lại** — ⌃⌥→ đưa một cửa sổ thành cột, ⌃⌥[ xếp chồng các cửa sổ khác;
+⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ, cụm cửa sổ tự co giãn theo.
+
+![Chia cột và xếp chồng cửa sổ](media/cascade.gif)
+
+**⌘Tab theo từng cửa sổ** — có ảnh thu nhỏ, hiện ở màn hình đang có chuột.
+
+![Chuyển cửa sổ bằng ⌘Tab](media/alttab.gif)
+
+**Chụp vùng màn hình** — ⌘⇧1 kéo vùng, thêm mũi tên / chữ, ⌘C là ảnh PNG nằm sẵn trong clipboard, không có cửa sổ xem trước phải đóng.
+
+![Chụp màn hình có chú thích](media/screenshot.gif)
+
+**Cắt / dán file trong Finder** — ⌘X rồi ⌘V để chuyển file như trên Windows.
+
+![Cắt và dán file trong Finder](media/finder.gif)
 
 ### Phím tắt mặc định
 
@@ -41,6 +66,8 @@ module tắt thì không tốn gì và phím tắt của nó trả lại cho h�
    **Cài đặt hệ thống › Quyền riêng tư & Bảo mật**, bấm **Vẫn mở** ở dòng nói về CmdPocket.
 3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ) và **Ghi màn hình** (chụp màn hình) khi app hỏi.
 4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
+5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
+   Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị một lần).
 
 Gỡ: thoát app, xoá `CmdPocket.app`.
 
