@@ -1,6 +1,6 @@
 # CmdPocket
 
-<img src="media/popover.png" alt="Bảng CmdPocket trên thanh menu" width="300" align="right">
+<img src="media/popover.png" alt="Menu CmdPocket trên thanh menu" width="300" align="right">
 
 App menu bar gọn nhẹ cho macOS: 5 tiện ích hay dùng trong một icon, nghỉ là không tốn CPU (0.0 %).
 Giao diện tiếng Việt (tiếng Anh khi ngôn ngữ hệ thống không phải tiếng Việt). Mỗi module bật/tắt riêng;
