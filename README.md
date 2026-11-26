@@ -1,47 +1,120 @@
+<div align="center">
+
+<img src="media/icon.png" alt="" width="112" />
+
 # CmdPocket
 
-<img src="media/popover.png" alt="Menu CmdPocket trên thanh menu" width="300" align="right">
+Năm tiện ích bạn dùng mỗi ngày trên Mac, gọn trong một icon thanh menu.<br />
+Lúc không dùng, nó không tốn lấy một chút CPU nào.
 
-App menu bar gọn nhẹ cho macOS: 5 tiện ích hay dùng trong một icon, nghỉ là không tốn CPU (0.0 %).
-Giao diện tiếng Việt (tiếng Anh khi ngôn ngữ hệ thống không phải tiếng Việt). Mỗi module bật/tắt riêng;
-module tắt thì không tốn gì và phím tắt của nó trả lại cho hệ thống.
+[Tải cho Mac](../../releases/latest) &nbsp;·&nbsp; [Ghi chú phát hành](../../releases) &nbsp;·&nbsp; [Phím tắt](#phím-tắt-mặc-định)
 
-**[⬇ Tải bản mới nhất](../../releases/latest)** · macOS 14+ · Apple Silicon · 1.2 MB · miễn phí
+[![Bản mới nhất](https://img.shields.io/github/v/release/heintruong/CmdPocket-releases?style=flat-square&color=f97316&label=b%E1%BA%A3n%20m%E1%BB%9Bi)](../../releases/latest)
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1c1d21?style=flat-square&logo=apple&logoColor=white)](#cài-đặt)
+[![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-arm64-1c1d21?style=flat-square)](#cài-đặt)
+[![Dung lượng](https://img.shields.io/badge/dung_l%C6%B0%E1%BB%A3ng-~2_MB-1c1d21?style=flat-square)](#hiệu-năng)
+[![Freeware](https://img.shields.io/badge/gi%E1%BA%A5y_ph%C3%A9p-freeware-3b5bdb?style=flat-square)](LICENSE)
 
-| Module | Làm gì |
-|---|---|
-| Cửa sổ | Chia nửa, góc, phóng to, căn giữa, chuyển màn hình; xếp chồng (cascade) và đổi chỗ trong chồng. |
-| Chuyển cửa sổ | ⌘Tab theo từng **cửa sổ** (có ảnh thu nhỏ), tuỳ chọn vuốt 3 ngón trên trackpad. |
-| Finder | ⌘X cắt file, ⌘V chuyển vào thư mục đang mở. |
-| Chụp màn hình | Chọn vùng, chú thích (bút, mũi tên, khung, chữ, làm mờ), ⌘C chép PNG / ⌘S lưu. |
-| Giữ máy thức | Giữ màn hình sáng; giữ máy chạy khi gập nắp (kể cả không cắm màn ngoài). |
+<br />
 
-<br clear="right">
+<img src="media/popover.png" alt="Menu CmdPocket trên thanh menu macOS: các nhóm Cửa sổ, Chuyển cửa sổ, Chụp màn hình và Giữ máy thức, mỗi mục có icon tròn và phím tắt bên phải" width="340" />
+
+</div>
+
+## Có gì bên trong
+
+| | Module | Làm gì |
+|---|---|---|
+| 🪟 | **Cửa sổ** | Chia nửa, góc, phóng to, căn giữa, chuyển màn hình. Xếp chồng chéo, chia cột rồi xếp phần còn lại, đổi chỗ trong chồng. |
+| 🔀 | **Chuyển cửa sổ** | ⌘Tab theo từng **cửa sổ** (có ảnh thu nhỏ), hoặc vuốt ngang 3 ngón trên trackpad. |
+| ✂️ | **Finder** | ⌘X cắt file, ⌘V chuyển vào thư mục đang mở, như trên Windows. |
+| 📸 | **Chụp màn hình** | Kéo chọn vùng, thêm mũi tên / khung / chữ / làm mờ, ⌘C là ảnh PNG nằm sẵn trong clipboard. |
+| ☕ | **Giữ máy thức** | Giữ màn hình sáng; hoặc gập nắp mà máy vẫn chạy (màn hình tắt, nhạc và tải file không dừng). |
+
+Mỗi module bật/tắt riêng. Module tắt thì không chạy gì và phím tắt của nó trả lại cho hệ thống.
+Giao diện tiếng Việt, tự chuyển sang tiếng Anh khi ngôn ngữ hệ thống không phải tiếng Việt.
 
 ## Xem nhanh
 
-**Chia cột rồi xếp chồng phần còn lại** — ⌃⌥→ đưa một cửa sổ thành cột, ⌃⌥[ xếp chồng các cửa sổ khác;
-⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ, cụm cửa sổ tự co giãn theo. Các cửa sổ xếp chéo, lệch nhau
-32 pt (chỉnh được ở **Cài đặt › Cửa sổ › Dải lộ ra**), nên cửa sổ nào cũng chừa một góc để click.
+### Chia cột rồi xếp chồng phần còn lại
 
-**Vuốt 3 ngón** trên trackpad để mở trình chuyển cửa sổ: thứ tự cửa sổ cố định, bắt đầu từ cửa sổ đang dùng,
-dừng ở hai đầu.
+⌃⌥→ đưa một cửa sổ thành cột, ⌃⌥[ xếp chồng các cửa sổ khác. ⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ,
+cụm cửa sổ tự co giãn theo. Các cửa sổ xếp chéo, lệch nhau 32 pt, nên cửa sổ nào cũng chừa một góc để click,
+kể cả khi bạn đưa cửa sổ phía sau lên trước.
 
-![Chia cột và xếp chồng cửa sổ](media/cascade.gif)
+<p align="center"><img src="media/cascade.gif" alt="Một cửa sổ được đưa thành cột bên phải, các cửa sổ còn lại xếp chồng ở phần còn lại; kéo mép cột thì cụm cửa sổ co giãn theo" width="860" /></p>
 
-**⌘Tab theo từng cửa sổ** — có ảnh thu nhỏ, hiện ở màn hình đang có chuột.
+### ⌘Tab theo từng cửa sổ
 
-![Chuyển cửa sổ bằng ⌘Tab](media/alttab.gif)
+Ảnh thu nhỏ hiện ngay từ lần mở thứ hai, bảng mở ra ở màn hình đang có chuột. Vuốt ngang 3 ngón cũng mở được,
+với thứ tự cửa sổ cố định và dừng ở hai đầu.
 
-**Chụp vùng màn hình** — ⌘⇧1 kéo vùng, thêm mũi tên / chữ, ⌘C là ảnh PNG nằm sẵn trong clipboard, không có cửa sổ xem trước phải đóng.
+<p align="center"><img src="media/alttab.gif" alt="Bảng chuyển cửa sổ với ảnh thu nhỏ của từng cửa sổ, ô chọn di chuyển qua từng cửa sổ rồi đưa cửa sổ được chọn lên trước" width="860" /></p>
 
-![Chụp màn hình có chú thích](media/screenshot.gif)
+### Chụp màn hình không có cửa sổ xem trước
 
-**Cắt / dán file trong Finder** — ⌘X rồi ⌘V để chuyển file như trên Windows.
+⌘⇧1, kéo vùng, thêm chú thích, ⌘C là xong. Không có ảnh xem trước bật lên phải đóng.
 
-![Cắt và dán file trong Finder](media/finder.gif)
+<p align="center"><img src="media/screenshot.gif" alt="Chọn một vùng màn hình, thêm mũi tên đỏ và chữ Quan trọng, bấm ⌘C rồi dán ảnh vào một cửa sổ khác" width="860" /></p>
 
-### Phím tắt mặc định
+### Cắt / dán file trong Finder
+
+<p align="center"><img src="media/finder.gif" alt="Chọn hai file trong Finder, ⌘X hiện thông báo Đã cắt 2 mục, ⌘V trong thư mục khác hiện Đã chuyển 2 mục" width="860" /></p>
+
+## Hiệu năng
+
+CmdPocket viết bằng Swift/AppKit thuần, không Electron, không chạy nền khi bạn không dùng.
+
+| | Đo trên MacBook Apple Silicon |
+|---|---|
+| CPU lúc rảnh | **0.0%**, không đánh thức CPU định kỳ |
+| Bộ nhớ (cột "Bộ nhớ" trong Activity Monitor) | khoảng 15–30 MB |
+| Dung lượng app | khoảng 2 MB |
+| Chia cửa sổ | 2–7 ms |
+| Mở bảng ⌘Tab | 3–20 ms |
+| Mở vùng chụp màn hình | khoảng 40 ms |
+| Mở menu | khoảng 50–65 ms |
+
+## Riêng tư
+
+CmdPocket không kết nối mạng: không theo dõi, không tài khoản, không tự gửi dữ liệu đi đâu.
+Ảnh chụp và ảnh thu nhỏ cửa sổ chỉ nằm trong bộ nhớ hoặc thư mục bạn chọn lưu.
+
+## Cài đặt
+
+1. Tải `CmdPocket.zip` ở trang [Releases](../../releases/latest), giải nén, kéo `CmdPocket.app` vào **Applications**.
+2. App ký bằng chứng chỉ tự ký, chưa notarize với Apple, nên lần đầu macOS sẽ chặn. Mở app một lần, rồi vào
+   **Cài đặt hệ thống › Quyền riêng tư & Bảo mật**, bấm **Vẫn mở** ở dòng nói về CmdPocket. Chỉ cần làm một lần.
+3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ) và **Ghi màn hình** (chụp màn hình) khi app hỏi.
+4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
+5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
+   Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị).
+
+<details>
+<summary>Sau khi cập nhật, “Gập máy vẫn chạy” báo cần cho phép lại?</summary>
+
+<br />
+
+App tự ký nên sau một số bản cập nhật macOS thu hồi quyền chạy nền của trình trợ giúp. Khi menu hiện
+**Cho phép / Bật lại trong Cài đặt hệ thống**: bấm vào đó, tắt rồi bật lại CmdPocket ở **Cho phép chạy nền**,
+rồi bật lại công tắc. Nếu vẫn chưa được, thoát CmdPocket, mở lại và bật công tắc.
+
+</details>
+
+<details>
+<summary>Spotlight vẫn hiện icon cũ?</summary>
+
+<br />
+
+Xoá bộ nhớ đệm icon của macOS (Dock và Spotlight sẽ khởi động lại trong giây lát):
+
+```bash
+rm -rf "$(getconf DARWIN_USER_CACHE_DIR)com.apple.iconservices"; killall iconservicesagent Spotlight Dock
+```
+
+</details>
+
+## Phím tắt mặc định
 
 Đổi được trong **Cài đặt › Phím tắt** (trừ ⌘Tab/⌥Tab và ⌘X/⌘V của Finder).
 
@@ -59,26 +132,19 @@ dừng ở hai đầu.
 | Cắt / chuyển file trong Finder | ⌘X / ⌘V |
 | Chụp vùng màn hình | ⌘⇧1 |
 
-## Yêu cầu
+## Gỡ cài đặt
 
-- macOS 14 trở lên, máy Apple Silicon.
-
-## Cài đặt
-
-1. Tải `CmdPocket.zip` ở trang [Releases](../../releases/latest), giải nén, kéo `CmdPocket.app` vào **Applications**.
-2. App ký bằng chứng chỉ tự ký, chưa notarize với Apple, nên lần đầu macOS sẽ chặn. Mở app một lần, rồi vào
-   **Cài đặt hệ thống › Quyền riêng tư & Bảo mật**, bấm **Vẫn mở** ở dòng nói về CmdPocket.
-3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ) và **Ghi màn hình** (chụp màn hình) khi app hỏi.
-4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
-5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
-   Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị).
-   Sau mỗi lần cập nhật CmdPocket, macOS có thể thu hồi quyền này: khi menu hiện **Cho phép / Bật lại trong Cài đặt
-   hệ thống**, bấm vào đó, tắt rồi bật lại CmdPocket ở **Cho phép chạy nền**, rồi bật lại công tắc. Nếu vẫn chưa
-   được, thoát CmdPocket, mở lại và bật công tắc.
-
-Gỡ: thoát app, xoá `CmdPocket.app`.
+1. Nếu đã dùng **Gập máy vẫn chạy**: tắt công tắc, rồi tắt CmdPocket ở **Cho phép chạy nền**.
+2. Thoát CmdPocket và kéo `CmdPocket.app` vào Thùng rác.
+3. Muốn không để lại gì: xoá `~/Library/Logs/CmdPocket` và `~/Library/Preferences/com.heintruong.cmdpocket.plist`.
 
 ## Điều khoản
 
-CmdPocket là phần mềm **miễn phí, mã nguồn đóng**. Xem [LICENSE](LICENSE).
-Repo này chỉ chứa bản phát hành; mã nguồn không công khai.
+CmdPocket là phần mềm **miễn phí, mã nguồn đóng**: dùng tự do, kể cả cho công việc; không được sửa, dịch ngược
+hay phát tán lại. Xem [LICENSE](LICENSE). Repo này chỉ chứa bản phát hành.
+
+<br />
+
+<div align="center">
+<sub>Nhẹ trước, đẹp sau.</sub>
+</div>
