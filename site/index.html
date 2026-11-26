@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CmdPocket</title>
+<meta name="description" content="Thử CmdPocket ngay trên trình duyệt: chia cửa sổ, xếp chồng, chuyển cửa sổ, chụp màn hình, cắt/dán trong Finder. App thanh menu miễn phí cho Mac.">
+<meta property="og:title" content="CmdPocket">
+<meta property="og:description" content="App thanh menu miễn phí cho Mac: chia và xếp cửa sổ, chuyển theo từng cửa sổ, chụp màn hình, cắt/dán trong Finder, gập máy vẫn chạy.">
+<meta property="og:image" content="media/popover.png">
+<link rel="icon" href="media/icon.png">
+<style>
+:root{
+  --page:#EEF0F4; --ink:#16181D; --muted:#5D6371; --line:#D5D9E1;
+  --desk:#2E4C7E; --desk2:#284472;
+  --win:#FBFBFC; --win-ink:#22252B; --win-muted:#6A707C; --bar:#ECEDF0; --bar-line:#D9DBE0;
+  --menu:rgba(246,247,249,.92); --menu-line:rgba(0,0,0,.1); --sel:#2F6FEB;
+  --accent:#E8792B;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --page:#121419; --ink:#ECEEF2; --muted:#9AA1AE; --line:#2A2E37;
+    --desk:#1E3254; --desk2:#1A2C4B;
+    --win:#25282E; --win-ink:#E6E8EC; --win-muted:#9097A3; --bar:#2E3138; --bar-line:#3A3E46;
+    --menu:rgba(40,43,50,.92); --menu-line:rgba(255,255,255,.1); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.page{max-width:1180px;margin:0 auto;padding:0 20px}
+
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 14px}
+.top img{width:30px;height:30px}
+.top b{font-size:17px}
+.top .get{margin-left:auto}
+.get{display:inline-block;padding:8px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.get:hover{filter:brightness(1.06)}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;border-radius:7px;padding:3px 9px;cursor:pointer}
+.tip{margin:0 0 12px;color:var(--muted);font-size:15px}
+.tip kbd{font:600 13px/1 inherit;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--win);color:var(--ink)}
+
+/* the desktop */
+#desk{position:relative;height:min(74vh,720px);min-height:460px;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--desk),var(--desk2));outline:none;user-select:none;-webkit-user-select:none;font-size:13px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+#desk:focus-visible{box-shadow:0 0 0 3px var(--sel)}
+.mbar{position:absolute;inset:0 0 auto 0;height:26px;display:flex;align-items:center;gap:16px;padding:0 12px;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;font-size:13px;z-index:900}
+.mbar .app{font-weight:700}
+.mbar .r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.mbar button{all:unset;cursor:default;display:grid;place-items:center;height:22px;padding:0 6px;border-radius:5px}
+.mbar button[aria-expanded="true"]{background:rgba(255,255,255,.28)}
+.mbar img{width:17px;height:17px;border-radius:4px}
+#area{position:absolute;left:0;right:0;top:26px;bottom:0}
+
+.win{position:absolute;display:flex;flex-direction:column;background:var(--win);color:var(--win-ink);border-radius:10px;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.28);overflow:hidden;transition:left .2s cubic-bezier(.2,.7,.3,1),top .2s cubic-bezier(.2,.7,.3,1),width .2s cubic-bezier(.2,.7,.3,1),height .2s cubic-bezier(.2,.7,.3,1)}
+.win.drag{transition:none}
+.win .tb{flex:none;height:28px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--bar-line);cursor:default}
+.win .dots{display:flex;gap:7px}
+.win .dots i{width:11px;height:11px;border-radius:50%;background:#C9CCD3}
+.win.front .dots i:nth-child(1){background:#FF5F57}.win.front .dots i:nth-child(2){background:#FEBC2E}.win.front .dots i:nth-child(3){background:#28C840}
+.win .t{flex:1;text-align:center;font-weight:600;color:var(--win-muted);margin-right:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win.front .t{color:var(--win-ink)}
+.win .bd{padding:12px 14px;line-height:1.55;overflow:hidden;white-space:pre-line}
+.win .bd b{display:block;margin-bottom:4px}
+
+/* finder window */
+.fd{display:flex;flex:1;min-height:0}
+.fd nav{width:96px;flex:none;padding:8px 6px;background:var(--bar);border-right:1px solid var(--bar-line)}
+.fd nav div{padding:3px 8px;border-radius:5px;cursor:default}
+.fd nav div.on{background:rgba(127,127,127,.22);font-weight:600}
+.fd ul{list-style:none;margin:0;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;flex:1}
+.fd li{width:72px;text-align:center;padding:4px 2px;border-radius:6px;font-size:11px;line-height:1.3;cursor:default;word-break:break-word}
+.fd li::before{content:"";display:block;width:30px;height:36px;margin:0 auto 3px;border-radius:3px;background:linear-gradient(#fff,#E4E7EC);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.fd li.sel{background:var(--sel);color:#fff}
+.fd li.cut{opacity:.45}
+
+/* switcher */
+#sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;gap:12px;padding:14px;border-radius:16px;background:var(--menu);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:950}
+#sw.on{display:flex}
+#sw .it{width:120px;text-align:center;font-size:12px;color:var(--win-ink);padding:6px;border-radius:10px;border:2px solid transparent;cursor:default}
+#sw .it.sel{border-color:var(--sel)}
+#sw .th{height:72px;border-radius:6px;background:var(--win);box-shadow:0 0 0 1px rgba(0,0,0,.15);margin-bottom:6px;overflow:hidden;font-size:7px;line-height:1.3;text-align:left;padding:14px 6px 4px;position:relative;color:var(--win-muted);white-space:pre-line}
+#sw .th::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:var(--bar)}
+
+/* menu */
+#menu{position:absolute;top:28px;right:56px;width:268px;padding:5px;border-radius:12px;background:var(--menu);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 0 0 .5px var(--menu-line),0 14px 40px rgba(0,0,0,.3);color:var(--win-ink);z-index:960;display:none}
+#menu.on{display:block}
+#menu h4{margin:4px 9px 2px;font-size:13px}
+#menu .s{margin:6px 9px 1px;font-size:11px;font-weight:600;color:var(--win-muted)}
+#menu .row{display:flex;align-items:center;gap:9px;padding:4px 9px;border-radius:7px;cursor:default}
+#menu .row:hover{background:var(--sel);color:#fff}
+#menu .row:hover .k{color:rgba(255,255,255,.8)}
+#menu .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.2);font-size:11px;flex:none}
+#menu .row.tog.on .ic{background:var(--sel);color:#fff}
+#menu .k{margin-left:auto;color:var(--win-muted);font-size:12px}
+#menu hr{border:0;border-top:1px solid var(--menu-line);margin:5px 9px}
+
+/* screenshot overlay */
+#shot{position:absolute;inset:26px 0 0 0;background:rgba(0,0,0,.28);cursor:crosshair;display:none;z-index:970}
+#shot.on{display:block}
+#shot .sel{position:absolute;border:1px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.25);background:transparent}
+#shot .bar{position:absolute;display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--menu);color:var(--win-ink);font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#shot .bar span{padding:2px 7px;border-radius:5px}
+#shot .bar span.on{background:var(--sel);color:#fff}
+#shot .arrow{position:absolute;height:3px;background:#FF3B30;transform-origin:0 50%;border-radius:2px}
+#shot .arrow::after{content:"";position:absolute;right:-3px;top:50%;transform:translateY(-50%);border-left:11px solid #FF3B30;border-top:7px solid transparent;border-bottom:7px solid transparent}
+
+#toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:7px 14px;border-radius:9px;background:var(--menu);color:var(--win-ink);box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:990;white-space:nowrap}
+#toast.on{opacity:1}
+
+/* key pad under the desktop */
+.pad{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pad button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:8px;padding:6px 11px 6px 7px;border:1px solid var(--line);border-radius:9px;background:var(--win);color:var(--ink);cursor:pointer}
+.pad button:hover{border-color:var(--muted)}
+.pad button.hit{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
+.pad kbd{font:600 12px/1 inherit;padding:4px 6px;border-radius:5px;background:var(--page);border:1px solid var(--line);border-bottom-width:2px;white-space:nowrap}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 0 24px;max-width:980px}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+.about h2{font-size:22px;margin:0 0 8px}
+.about p{margin:0 0 14px;color:var(--muted);max-width:56ch}
+.about ul{margin:0;padding-left:18px;color:var(--muted)}
+.about li{margin:0 0 6px}
+.about li b{color:var(--ink);font-weight:600}
+footer{padding:24px 0 48px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+@media (prefers-reduced-motion: reduce){.win{transition:none}#toast{transition:none}}
+@media (max-width:640px){#desk{height:62vh;min-height:420px}.win .bd{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <img src="media/icon.png" alt="">
+    <b>CmdPocket</b>
+    <button class="lang" id="lang" type="button" aria-label="Đổi ngôn ngữ / Switch language">EN</button>
+    <a class="get" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get">Tải cho Mac</a>
+  </div>
+  <p class="tip" data-i="tip">Đây là một màn hình giả. Bấm vào cửa sổ rồi thử phím tắt thật, hoặc bấm các nút bên dưới.</p>
+
+  <div id="desk" tabindex="0" aria-label="Màn hình thử CmdPocket">
+    <div class="mbar">
+      <span class="app" id="appname">Ghi chú</span>
+      <div class="r">
+        <button id="mbtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Menu CmdPocket"><img src="media/icon.png" alt=""></button>
+        <span id="clock"></span>
+      </div>
+    </div>
+    <div id="area"></div>
+    <div id="sw" role="listbox" aria-label="Chuyển cửa sổ"></div>
+    <div id="menu" role="menu"></div>
+    <div id="shot"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="pad" id="pad"></div>
+
+  <div class="about">
+    <div>
+      <h2 data-i="a.h">Trong app thật</h2>
+      <p data-i="a.p1">CmdPocket nằm trên thanh menu và chỉ chạy khi bạn bấm phím. Lúc rảnh nó dùng 0% CPU và khoảng 15–30 MB bộ nhớ; cả app nặng khoảng 2 MB.</p>
+      <p data-i="a.p2">Phím tắt nào cũng đổi được trong Cài đặt. Trên máy thật dùng ⌘Tab thay cho ⌥Tab ở trang này (trình duyệt không cho bắt ⌘Tab).</p>
+      <p><a class="get" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get2">Tải CmdPocket</a></p>
+      <p data-i="a.req" style="font-size:14px">Miễn phí. macOS 14 trở lên, máy Apple Silicon.</p>
+    </div>
+    <div>
+      <h2 data-i="b.h">Không thử được ở đây</h2>
+      <ul>
+        <li data-ih="b.1"><b>Gập máy vẫn chạy</b>: gập nắp thì màn hình tắt, nhạc và tải file vẫn chạy.</li>
+        <li data-ih="b.2"><b>Vuốt 3 ngón</b> trên trackpad để mở bảng chuyển cửa sổ.</li>
+        <li data-ih="b.3"><b>Ảnh thu nhỏ thật</b> của từng cửa sổ trong bảng chuyển.</li>
+        <li data-ih="b.4"><b>Lần đầu mở app</b>: macOS chặn vì app chưa notarize. Vào Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật, bấm Vẫn mở, rồi cấp quyền Trợ năng và Ghi màn hình.</li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    <a href="https://github.com/heintruong/CmdPocket-releases/releases" data-i="f.rel">Ghi chú phát hành</a>
+    <a href="https://github.com/heintruong/CmdPocket-releases#readme" data-i="f.guide">Hướng dẫn cài đặt</a>
+    <a href="https://github.com/heintruong/CmdPocket-releases/blob/main/LICENSE" data-i="f.terms">Điều khoản</a>
+    <span data-i="f.priv">Không theo dõi, không kết nối mạng.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+const STEP = 24;                     // diagonal cascade step in px, like the app's 32 pt at real scale
+const desk = document.getElementById("desk"), area = document.getElementById("area");
+const sw = document.getElementById("sw"), menu = document.getElementById("menu"), mbtn = document.getElementById("mbtn");
+const shot = document.getElementById("shot"), toastEl = document.getElementById("toast"), pad = document.getElementById("pad");
+let lang = "vi";
+
+const T = {
+  vi:{left:"Nửa trái",right:"Nửa phải",max:"Phóng to",center:"Căn giữa",restore:"Khôi phục",cascade:"Xếp chồng",cascadeR:"Xếp từ dưới phải",wider:"Cột rộng hơn",narrower:"Cột hẹp hơn",switch:"Chuyển cửa sổ",shot:"Chụp vùng",cut:"Cắt file",paste:"Dán file",
+      needCol:"Chia một cửa sổ thành cột trước (⌃⌥← hoặc ⌃⌥→)",cutN:n=>`Đã cắt ${n} mục`,moveN:n=>`Đã chuyển ${n} mục`,pickFile:"Chọn file trong Finder trước",openFinder:"Bấm vào cửa sổ Finder trước",
+      copied:"Đã chép ảnh vào clipboard",shotHelp:"Kéo để chọn vùng",settings:"Trong app thật, mục này mở cửa sổ Cài đặt",quit:"Trang thử thì không thoát được 🙂",lid:"Công tắc này chỉ có tác dụng trên máy thật",
+      m:{win:"Cửa sổ",c1:"Xếp chồng từ trên trái",c2:"Xếp chồng từ dưới phải",sw:"Chuyển cửa sổ",swipe:"Vuốt 3 ngón",cur:"Chỉ màn hình hiện tại",cap:"Chụp màn hình",capA:"Chụp vùng màn hình",retina:"Giữ ảnh gốc Retina",awake:"Giữ máy thức",screen:"Giữ màn hình sáng",lid:"Gập máy vẫn chạy",set:"Cài đặt CmdPocket…",quit:"Thoát"},
+      bar:["Mũi tên","Chữ","⌘C chép","Esc"]},
+  en:{left:"Left half",right:"Right half",max:"Maximize",center:"Center",restore:"Restore",cascade:"Cascade",cascadeR:"Cascade from bottom right",wider:"Wider column",narrower:"Narrower column",switch:"Switch windows",shot:"Capture region",cut:"Cut files",paste:"Paste files",
+      needCol:"Make a column first (⌃⌥← or ⌃⌥→)",cutN:n=>`Cut ${n} item${n>1?"s":""}`,moveN:n=>`Moved ${n} item${n>1?"s":""}`,pickFile:"Select a file in Finder first",openFinder:"Click the Finder window first",
+      copied:"Image copied to the clipboard",shotHelp:"Drag to select a region",settings:"In the real app this opens Settings",quit:"You can't quit a demo 🙂",lid:"This switch only works on a real Mac",
+      m:{win:"Windows",c1:"Cascade from top left",c2:"Cascade from bottom right",sw:"Window switcher",swipe:"Three-finger swipe",cur:"Current display only",cap:"Screenshot",capA:"Capture region",retina:"Keep Retina resolution",awake:"Keep awake",screen:"Keep screen on",lid:"Run with lid closed",set:"CmdPocket Settings…",quit:"Quit"},
+      bar:["Arrow","Text","⌘C copy","Esc"]}
+};
+const L = () => T[lang];
+
+/* ---------- windows ---------- */
+const WINS = [
+  {id:"notes", vi:["Ghi chú","Việc tuần này\n• Gọi lại cho nhóm thiết kế\n• Chuẩn bị tài liệu họp\n• Kiểm tra bản nháp"], en:["Notes","This week\n• Call the design team back\n• Prepare meeting notes\n• Review the draft"], f:{x:.04,y:.06,w:.42,h:.5}},
+  {id:"cal", vi:["Lịch","Tuần này\nThứ Hai  9:00  Họp nhóm\nThứ Ba  14:00  Xem lại thiết kế\nThứ Tư  10:00  Làm việc tập trung\nThứ Năm  15:30  Trao đổi dự án"], en:["Calendar","This week\nMon  9:00  Team meeting\nTue  14:00  Design review\nWed  10:00  Focus time\nThu  15:30  Project sync"], f:{x:.52,y:.05,w:.34,h:.62}},
+  {id:"report", vi:["Báo cáo","Báo cáo quý\nDoanh thu tăng nhẹ so với quý trước.\nChi phí ổn định.\nGhi chú: số liệu chỉ là ví dụ."], en:["Report","Quarterly report\nRevenue is slightly up on last quarter.\nCosts are stable.\nNote: the numbers are examples."], f:{x:.22,y:.38,w:.44,h:.48}},
+  {id:"finder", finder:true, vi:["Finder"], en:["Finder"], f:{x:.6,y:.5,w:.36,h:.44}}
+];
+const files = {src:["Ảnh chụp.png","Báo cáo quý.pdf","Ghi chú.txt"], dst:[]};
+let folder = "src", picked = new Set(), clip = null;
+let z = []; // front first
+const el = {}, frame = {}, history = {};
+
+function px(){ return {W:area.clientWidth, H:area.clientHeight}; }
+function place(id){ const f=frame[id], e=el[id]; e.style.left=f.x*100+"%"; e.style.top=f.y*100+"%"; e.style.width=f.w*100+"%"; e.style.height=f.h*100+"%"; }
+function setFrame(id,f,remember=true){ if(remember) (history[id] ||= []).push({...frame[id]}); frame[id]={...f}; place(id); }
+function restack(){ z.forEach((id,i)=>{ el[id].style.zIndex=100-i; el[id].classList.toggle("front",i===0); }); document.getElementById("appname").textContent = winTitle(z[0]); }
+function focusWin(id){ z=[id,...z.filter(x=>x!==id)]; restack(); }
+function winTitle(id){ return WINS.find(w=>w.id===id)[lang][0]; }
+
+function renderFinder(){
+  const b = el.finder.querySelector(".fd");
+  b.querySelector("nav").innerHTML = ["src","dst"].map(k=>`<div data-f="${k}" class="${k===folder?"on":""}">${k==="src"?(lang==="vi"?"Nguồn":"Source"):(lang==="vi"?"Đích":"Target")}</div>`).join("");
+  b.querySelector("ul").innerHTML = files[folder].map(n=>`<li class="${picked.has(n)?"sel":""} ${clip&&clip.from===folder&&clip.items.includes(n)?"cut":""}" data-n="${n}">${n}</li>`).join("");
+}
+
+function build(){
+  WINS.forEach(w=>{
+    const e=document.createElement("div"); e.className="win"; e.dataset.id=w.id;
+    e.innerHTML=`<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span class="t"></span></div>` + (w.finder?`<div class="fd"><nav></nav><ul></ul></div>`:`<div class="bd"></div>`);
+    area.appendChild(e); el[w.id]=e; frame[w.id]={...w.f}; z.push(w.id); place(w.id);
+    e.addEventListener("mousedown",()=>focusWin(w.id));
+    e.querySelector(".tb").addEventListener("mousedown",ev=>startDrag(ev,w.id));
+  });
+  z=["notes","cal","report","finder"]; restack(); text();
+  el.finder.addEventListener("click",ev=>{
+    const f=ev.target.closest("[data-f]"), n=ev.target.closest("[data-n]");
+    if(f){ folder=f.dataset.f; picked.clear(); renderFinder(); }
+    else if(n){ const k=n.dataset.n; if(ev.metaKey||ev.shiftKey){ picked.has(k)?picked.delete(k):picked.add(k);} else { picked=new Set([k]); } renderFinder(); }
+    else if(ev.target.tagName==="UL"){ picked.clear(); renderFinder(); }
+  });
+}
+function text(){
+  WINS.forEach(w=>{ el[w.id].querySelector(".t").textContent=w[lang][0]; if(!w.finder){ const [h,...rest]=w[lang][1].split("\n"); el[w.id].querySelector(".bd").innerHTML=`<b>${h}</b>${rest.join("\n")}`; } });
+  renderFinder(); restack();
+}
+
+function startDrag(ev,id){
+  const {W,H}=px(), sx=ev.clientX, sy=ev.clientY, f0={...frame[id]}; el[id].classList.add("drag");
+  const mv=e=>{ frame[id]={...f0,x:f0.x+(e.clientX-sx)/W,y:Math.max(0,f0.y+(e.clientY-sy)/H)}; place(id); };
+  const up=()=>{ el[id].classList.remove("drag"); removeEventListener("mousemove",mv); removeEventListener("mouseup",up); (history[id] ||= []).push(f0); };
+  addEventListener("mousemove",mv); addEventListener("mouseup",up);
+}
+
+/* ---------- layouts ---------- */
+const EPS=.02;
+function isColumn(f){ return f.h>1-EPS && f.y<EPS && f.w<.9 && (f.x<EPS || f.x+f.w>1-EPS); }
+let ratio=null, lastDir=null;
+
+function snap(kind){
+  const id=z[0], f=frame[id];
+  const S={left:{x:0,y:0,w:.5,h:1},right:{x:.5,y:0,w:.5,h:1},max:{x:0,y:0,w:1,h:1},center:{x:(1-f.w)/2,y:(1-f.h)/2,w:f.w,h:f.h}};
+  setFrame(id,S[kind]);
+}
+function restore(){ const id=z[0], h=history[id]; if(h&&h.length) setFrame(id,h.pop(),false); }
+
+function cascade(dir){
+  const {W,H}=px(); lastDir=dir;
+  const colId = z.find(id=>isColumn(frame[id]));
+  let ax=0, aw=1;
+  if(colId){
+    const c=frame[colId]; if(ratio!=null && Math.abs(ratio-c.w)>EPS){ /* keep user's own column */ }
+    ratio=c.w;
+    if(c.x<EPS){ ax=c.w; aw=1-c.w; } else { aw=1-c.w; }
+  }
+  const rest=z.filter(id=>id!==colId), n=rest.length, sx=STEP/W, sy=STEP/H;
+  const w=aw-(n-1)*sx, h=1-(n-1)*sy;
+  rest.forEach((id,i)=>{
+    const f = dir===1 ? {x:ax+i*sx, y:i*sy, w, h} : {x:ax+aw-w-i*sx, y:1-h-i*sy, w, h};
+    setFrame(id,f);
+  });
+  if(colId) restack();
+}
+function column(delta){
+  const colId=z.find(id=>isColumn(frame[id]));
+  if(!colId){ toast(L().needCol); return; }
+  const c=frame[colId], nw=Math.min(.65,Math.max(.15,c.w+delta));
+  setFrame(colId, c.x<EPS?{x:0,y:0,w:nw,h:1}:{x:1-nw,y:0,w:nw,h:1});
+  cascade(lastDir||1);
+}
+
+/* ---------- switcher (⌥Tab here, ⌘Tab in the app) ---------- */
+let swOrder=null, swSel=0;
+function swOpen(step){
+  if(!swOrder){ swOrder=[...z]; swSel=0; sw.classList.add("on"); }
+  swSel=(swSel+step+swOrder.length)%swOrder.length; swDraw();
+}
+function swDraw(){
+  sw.innerHTML=swOrder.map((id,i)=>{ const w=WINS.find(x=>x.id===id); const body=w.finder?files.src.concat(files.dst).join("\n"):w[lang][1];
+    return `<div class="it ${i===swSel?"sel":""}" data-i="${i}" role="option" aria-selected="${i===swSel}"><div class="th">${body}</div>${w[lang][0]}</div>`; }).join("");
+}
+function swCommit(){ if(!swOrder) return; const id=swOrder[swSel]; swClose(); focusWin(id); }
+function swClose(){ swOrder=null; sw.classList.remove("on"); }
+sw.addEventListener("mousedown",e=>{ const it=e.target.closest(".it"); if(it){ e.stopPropagation(); swSel=+it.dataset.i; swCommit(); } });
+
+/* ---------- screenshot overlay ---------- */
+let sel=null, tool=0;
+function shotOpen(){ closeMenu(); shot.innerHTML=""; sel=null; tool=0; shot.classList.add("on"); toast(L().shotHelp); }
+function shotClose(){ shot.classList.remove("on"); }
+shot.addEventListener("mousedown",e=>{
+  const r=shot.getBoundingClientRect(), x0=e.clientX-r.left, y0=e.clientY-r.top;
+  if(sel && e.target.closest(".bar")) return;
+  if(sel && tool===0 && inside(x0,y0)){ drawArrow(x0,y0,r); return; }
+  if(sel && tool===1 && inside(x0,y0)){ const t=document.createElement("div"); t.textContent=lang==="vi"?"Quan trọng!":"Important!"; Object.assign(t.style,{position:"absolute",left:x0+"px",top:y0-10+"px",color:"#FF3B30",fontWeight:"700",fontSize:"15px"}); shot.appendChild(t); return; }
+  shot.innerHTML=""; const s=document.createElement("div"); s.className="sel"; shot.appendChild(s); sel={x:x0,y:y0,w:0,h:0};
+  const mv=ev=>{ const x=ev.clientX-r.left, y=ev.clientY-r.top; sel={x:Math.min(x,x0),y:Math.min(y,y0),w:Math.abs(x-x0),h:Math.abs(y-y0)}; Object.assign(s.style,{left:sel.x+"px",top:sel.y+"px",width:sel.w+"px",height:sel.h+"px"}); };
+  const up=()=>{ removeEventListener("mousemove",mv); removeEventListener("mouseup",up); if(sel.w<8||sel.h<8){ sel=null; s.remove(); return; } bar(); };
+  addEventListener("mousemove",mv); addEventListener("mouseup",up);
+});
+function inside(x,y){ return sel && x>sel.x && x<sel.x+sel.w && y>sel.y && y<sel.y+sel.h; }
+function bar(){
+  const b=document.createElement("div"); b.className="bar"; b.style.left=sel.x+"px"; b.style.top=Math.min(sel.y+sel.h+6, shot.clientHeight-34)+"px";
+  b.innerHTML=L().bar.map((t,i)=>`<span data-b="${i}" class="${i===tool?"on":""}">${t}</span>`).join("");
+  b.addEventListener("mousedown",e=>{ e.stopPropagation(); const i=+(e.target.dataset.b??-1); if(i===0||i===1){ tool=i; b.querySelectorAll("span").forEach((s,k)=>s.classList.toggle("on",k===i)); } if(i===2) copyShot(); if(i===3) shotClose(); });
+  shot.appendChild(b);
+}
+function drawArrow(x0,y0,r){
+  const a=document.createElement("div"); a.className="arrow"; a.style.left=x0+"px"; a.style.top=y0+"px"; shot.appendChild(a);
+  const mv=e=>{ const dx=e.clientX-r.left-x0, dy=e.clientY-r.top-y0; a.style.width=Math.hypot(dx,dy)+"px"; a.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`; };
+  const up=()=>{ removeEventListener("mousemove",mv); removeEventListener("mouseup",up); };
+  addEventListener("mousemove",mv); addEventListener("mouseup",up);
+}
+function copyShot(){ if(!sel) return; shotClose(); toast(L().copied); }
+
+/* ---------- finder cut / paste ---------- */
+function cut(){ if(z[0]!=="finder"){ toast(L().openFinder); return; } if(!picked.size){ toast(L().pickFile); return; } clip={from:folder,items:[...picked]}; toast(L().cutN(picked.size)); renderFinder(); }
+function paste(){ if(z[0]!=="finder"){ toast(L().openFinder); return; } if(!clip||clip.from===folder) return;
+  files[clip.from]=files[clip.from].filter(n=>!clip.items.includes(n)); files[folder].push(...clip.items); toast(L().moveN(clip.items.length)); picked=new Set(clip.items); clip=null; renderFinder(); }
+
+/* ---------- menu bar extra ---------- */
+const togs={swipe:true,cur:false,retina:false,screen:false,lid:false};
+function drawMenu(){
+  const m=L().m, row=(ic,label,k,act,tog)=>`<div class="row ${tog?"tog "+(togs[tog]?"on":""):""}" role="menuitem" data-a="${act||""}" data-t="${tog||""}"><span class="ic">${ic}</span>${label}${k?`<span class="k">${k}</span>`:""}</div>`;
+  menu.innerHTML=`<h4>CmdPocket</h4><hr>
+  <div class="s">${m.win}</div>${row("↘",m.c1,"⌃⌥[","c1")}${row("↖",m.c2,"⌃⌥]","c2")}<hr>
+  <div class="s">${m.sw}</div>${row("✋",m.swipe,"","", "swipe")}${row("▭",m.cur,"","","cur")}<hr>
+  <div class="s">${m.cap}</div>${row("⌗",m.capA,"⇧⌘1","cap")}${row("✦",m.retina,"","","retina")}<hr>
+  <div class="s">${m.awake}</div>${row("☀",m.screen,"","","screen")}${row("⌨",m.lid,"","","lid")}<hr>
+  ${row("⚙",m.set,"⌘,","set")}${row("",m.quit,"⌘Q","quit")}`;
+}
+function openMenu(){ drawMenu(); menu.classList.add("on"); mbtn.setAttribute("aria-expanded","true"); }
+function closeMenu(){ menu.classList.remove("on"); mbtn.setAttribute("aria-expanded","false"); }
+mbtn.addEventListener("mousedown",e=>{ e.stopPropagation(); menu.classList.contains("on")?closeMenu():openMenu(); });
+menu.addEventListener("mousedown",e=>{
+  e.stopPropagation(); const r=e.target.closest(".row"); if(!r) return;
+  if(r.dataset.t){ togs[r.dataset.t]=!togs[r.dataset.t]; if(r.dataset.t==="lid"&&togs.lid) toast(L().lid); drawMenu(); return; }
+  closeMenu(); ({c1:()=>cascade(1),c2:()=>cascade(-1),cap:shotOpen,set:()=>toast(L().settings),quit:()=>toast(L().quit)})[r.dataset.a]?.();
+});
+desk.addEventListener("mousedown",()=>{ closeMenu(); desk.focus({preventScroll:true}); });
+
+/* ---------- keys ---------- */
+const PAD=[
+  {k:["⌃⌥←"],a:()=>snap("left"),l:"left"},{k:["⌃⌥→"],a:()=>snap("right"),l:"right"},{k:["⌃⌥↩"],a:()=>snap("max"),l:"max"},{k:["⌃⌥C"],a:()=>snap("center"),l:"center"},{k:["⌃⌥⌫"],a:restore,l:"restore"},
+  {k:["⌃⌥["],a:()=>cascade(1),l:"cascade"},{k:["⌃⌥="],a:()=>column(.1),l:"wider"},{k:["⌃⌥-"],a:()=>column(-.1),l:"narrower"},
+  {k:["⌥Tab"],a:()=>{swOpen(1); setTimeout(swCommit,700);},l:"switch"},{k:["⇧⌘1"],a:shotOpen,l:"shot"},{k:["⌘X"],a:cut,l:"cut"},{k:["⌘V"],a:paste,l:"paste"}
+];
+function drawPad(){ pad.innerHTML=PAD.map((p,i)=>`<button type="button" data-p="${i}"><kbd>${p.k[0]}</kbd>${L()[p.l]}</button>`).join(""); }
+pad.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; PAD[+b.dataset.p].a(); desk.focus({preventScroll:true}); });
+function hit(label){ const i=PAD.findIndex(p=>p.l===label); const b=pad.querySelector(`[data-p="${i}"]`); if(!b) return; b.classList.add("hit"); setTimeout(()=>b.classList.remove("hit"),350); }
+
+desk.addEventListener("keydown",e=>{
+  const c=e.code, ctrlAlt=e.ctrlKey&&e.altKey&&!e.metaKey;
+  if(e.key==="Escape"){ if(sw.classList.contains("on")){swClose();} else if(shot.classList.contains("on")){shotClose();} else closeMenu(); e.preventDefault(); return; }
+  if(e.altKey && c==="Tab" && !e.ctrlKey && !e.metaKey){ e.preventDefault(); swOpen(e.shiftKey?-1:1); hit("switch"); return; }
+  if(shot.classList.contains("on") && e.metaKey && c==="KeyC"){ e.preventDefault(); copyShot(); return; }
+  if(e.metaKey && e.shiftKey && c==="Digit1"){ e.preventDefault(); shotOpen(); hit("shot"); return; }
+  if(e.metaKey && !e.shiftKey && c==="KeyX" && z[0]==="finder"){ e.preventDefault(); cut(); hit("cut"); return; }
+  if(e.metaKey && !e.shiftKey && c==="KeyV" && z[0]==="finder"){ e.preventDefault(); paste(); hit("paste"); return; }
+  if(!ctrlAlt) return;
+  const map={ArrowLeft:["left",()=>snap("left")],ArrowRight:["right",()=>snap("right")],Enter:["max",()=>snap("max")],KeyC:["center",()=>snap("center")],Backspace:["restore",restore],
+    BracketLeft:["cascade",()=>cascade(1)],BracketRight:["cascade",()=>cascade(-1)],Equal:["wider",()=>column(.1)],Minus:["narrower",()=>column(-.1)]};
+  if(map[c]){ e.preventDefault(); map[c][1](); hit(map[c][0]); }
+});
+desk.addEventListener("keyup",e=>{ if(e.key==="Alt") swCommit(); });
+
+let tt; function toast(s){ toastEl.textContent=s; toastEl.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>toastEl.classList.remove("on"),1800); }
+function tick(){ const d=new Date(); document.getElementById("clock").textContent=d.toLocaleTimeString(lang==="vi"?"vi-VN":"en-US",{hour:"2-digit",minute:"2-digit"}); }
+setInterval(tick,30000);
+
+/* ---------- page language ---------- */
+const PAGE_EN={"get":"Download for Mac","tip":"This is a pretend desktop. Click a window and try the real shortcuts, or use the buttons below.","a.h":"In the real app","a.p1":"CmdPocket lives in the menu bar and only runs when you press a key. At rest it uses 0% CPU and about 15–30 MB of memory; the whole app is about 2 MB.","a.p2":"Every shortcut can be changed in Settings. On a real Mac you use ⌘Tab instead of the ⌥Tab used on this page (browsers can't catch ⌘Tab).","get2":"Download CmdPocket","a.req":"Free. macOS 14 or later, Apple Silicon.","b.h":"What you can't try here","b.1":"<b>Run with the lid closed</b>: close the lid and the screen turns off while music and downloads keep going.","b.2":"<b>Three-finger swipe</b> on the trackpad to open the window switcher.","b.3":"<b>Real thumbnails</b> of each window in the switcher.","b.4":"<b>First launch</b>: macOS blocks it because the app isn't notarized. Go to System Settings › Privacy &amp; Security, click Open Anyway, then allow Accessibility and Screen Recording.","f.rel":"Release notes","f.guide":"Install guide","f.terms":"Terms","f.priv":"No tracking, no network access."};
+const pageNodes=[...document.querySelectorAll("[data-i],[data-ih]")];
+const PAGE_VI=Object.fromEntries(pageNodes.map(n=>[n.dataset.i||n.dataset.ih, n.dataset.i?n.textContent:n.innerHTML]));
+const lb=document.getElementById("lang");
+function setLang(l){ lang=l; const d=l==="en"?PAGE_EN:PAGE_VI; pageNodes.forEach(n=>{const k=n.dataset.i||n.dataset.ih; if(n.dataset.i) n.textContent=d[k]; else n.innerHTML=d[k];});
+  document.documentElement.lang=l; lb.textContent=l==="en"?"VI":"EN"; text(); drawPad(); if(menu.classList.contains("on")) drawMenu(); tick(); try{localStorage.setItem("lang",l)}catch(e){} }
+lb.addEventListener("click",()=>setLang(lang==="en"?"vi":"en"));
+
+build();
+let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().startsWith("vi")?"vi":"en"));
+})();
+</script>
+</body>
+</html>
