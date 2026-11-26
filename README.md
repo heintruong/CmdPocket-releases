@@ -21,7 +21,11 @@ module tắt thì không tốn gì và phím tắt của nó trả lại cho h�
 ## Xem nhanh
 
 **Chia cột rồi xếp chồng phần còn lại** — ⌃⌥→ đưa một cửa sổ thành cột, ⌃⌥[ xếp chồng các cửa sổ khác;
-⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ, cụm cửa sổ tự co giãn theo.
+⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ, cụm cửa sổ tự co giãn theo. Các cửa sổ xếp chéo, lệch nhau
+32 pt (chỉnh được ở **Cài đặt › Cửa sổ › Dải lộ ra**), nên cửa sổ nào cũng chừa một góc để click.
+
+**Vuốt 3 ngón** trên trackpad để mở trình chuyển cửa sổ: thứ tự cửa sổ cố định, bắt đầu từ cửa sổ đang dùng,
+dừng ở hai đầu.
 
 ![Chia cột và xếp chồng cửa sổ](media/cascade.gif)
 
@@ -67,7 +71,10 @@ module tắt thì không tốn gì và phím tắt của nó trả lại cho h�
 3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ) và **Ghi màn hình** (chụp màn hình) khi app hỏi.
 4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
 5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
-   Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị một lần).
+   Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị).
+   Sau mỗi lần cập nhật CmdPocket, macOS có thể thu hồi quyền này: khi menu hiện **Cho phép / Bật lại trong Cài đặt
+   hệ thống**, bấm vào đó, tắt rồi bật lại CmdPocket ở **Cho phép chạy nền**, rồi bật lại công tắc. Nếu vẫn chưa
+   được, thoát CmdPocket, mở lại và bật công tắc.
 
 Gỡ: thoát app, xoá `CmdPocket.app`.
 
