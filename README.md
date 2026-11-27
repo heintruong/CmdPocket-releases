@@ -7,7 +7,7 @@
 Năm tiện ích bạn dùng mỗi ngày trên Mac, gọn trong một icon thanh menu.<br />
 Lúc không dùng, nó không tốn lấy một chút CPU nào.
 
-[Tải cho Mac](../../releases/latest) &nbsp;·&nbsp; [Ghi chú phát hành](../../releases) &nbsp;·&nbsp; [Phím tắt](#phím-tắt-mặc-định)
+[Tải cho Mac](../../releases/latest) &nbsp;·&nbsp; [Thử ngay trên web](https://cmdpocket.pages.dev) &nbsp;·&nbsp; [Ghi chú phát hành](../../releases) &nbsp;·&nbsp; [Phím tắt](#phím-tắt-mặc-định)
 
 [![Bản mới nhất](https://img.shields.io/github/v/release/heintruong/CmdPocket-releases?style=flat-square&color=f97316&label=b%E1%BA%A3n%20m%E1%BB%9Bi)](../../releases/latest)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1c1d21?style=flat-square&logo=apple&logoColor=white)](#cài-đặt)
