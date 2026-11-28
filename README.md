@@ -78,7 +78,7 @@ CmdPocket viết bằng Swift/AppKit thuần, không Electron, không chạy n�
 
 ## Riêng tư
 
-CmdPocket không kết nối mạng: không theo dõi, không tài khoản, không tự gửi dữ liệu đi đâu.
+CmdPocket chỉ lên mạng khi bạn bấm **Kiểm tra cập nhật…** (hỏi GitHub bản mới nhất và tải về): không theo dõi, không tài khoản, không tự gửi dữ liệu đi đâu.
 Ảnh chụp và ảnh thu nhỏ cửa sổ chỉ nằm trong bộ nhớ hoặc thư mục bạn chọn lưu.
 Mã 2FA được mã hoá bằng khoá trong Secure Enclave của chính máy này, chỉ mở được bằng Touch ID hoặc mật khẩu máy, và tự khoá sau 90 giây.
 
@@ -91,6 +91,8 @@ Mã 2FA được mã hoá bằng khoá trong Secure Enclave của chính máy n�
 4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
 5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
    Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị).
+6. Cập nhật: từ bản 1.0.7, mở menu CmdPocket › **Kiểm tra cập nhật…**. App tự tải bản mới, kiểm tra chữ ký rồi
+   thay bản cũ và mở lại. Bản cũ hơn 1.0.7 thì tải tay một lần như bước 1.
 
 <details>
 <summary>Sau khi cập nhật, “Gập máy vẫn chạy” báo cần cho phép lại?</summary>

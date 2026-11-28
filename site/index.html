@@ -175,7 +175,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     <a href="https://github.com/heintruong/CmdPocket-releases/releases" data-i="f.rel">Ghi chú phát hành</a>
     <a href="https://github.com/heintruong/CmdPocket-releases#readme" data-i="f.guide">Hướng dẫn cài đặt</a>
     <a href="https://github.com/heintruong/CmdPocket-releases/blob/main/LICENSE" data-i="f.terms">Điều khoản</a>
-    <span data-i="f.priv">Không theo dõi, không kết nối mạng.</span>
+    <span data-i="f.priv">Không theo dõi, chỉ lên mạng khi bạn kiểm tra cập nhật.</span>
   </footer>
 </div>
 
@@ -390,7 +390,7 @@ function tick(){ const d=new Date(); document.getElementById("clock").textConten
 setInterval(tick,30000);
 
 /* ---------- page language ---------- */
-const PAGE_EN={"get":"Download for Mac","tip":"This is a pretend desktop. Click a window and try the real shortcuts, or use the buttons below.","a.h":"In the real app","a.p1":"CmdPocket lives in the menu bar and only runs when you press a key. At rest it uses 0% CPU and about 15–30 MB of memory; the whole app is about 2 MB.","a.p2":"Every shortcut can be changed in Settings. On a real Mac you use ⌘Tab instead of the ⌥Tab used on this page (browsers can't catch ⌘Tab).","get2":"Download CmdPocket","a.req":"Free. macOS 14 or later, Apple Silicon.","b.h":"What you can't try here","b.1":"<b>Run with the lid closed</b>: close the lid and the screen turns off while music and downloads keep going.","b.2":"<b>Three-finger swipe</b> on the trackpad to open the window switcher.","b.3":"<b>Real thumbnails</b> of each window in the switcher.","b.4":"<b>First launch</b>: macOS blocks it because the app isn't notarized. Go to System Settings › Privacy &amp; Security, click Open Anyway, then allow Accessibility and Screen Recording.","f.rel":"Release notes","f.guide":"Install guide","f.terms":"Terms","f.priv":"No tracking, no network access."};
+const PAGE_EN={"get":"Download for Mac","tip":"This is a pretend desktop. Click a window and try the real shortcuts, or use the buttons below.","a.h":"In the real app","a.p1":"CmdPocket lives in the menu bar and only runs when you press a key. At rest it uses 0% CPU and about 15–30 MB of memory; the whole app is about 2 MB.","a.p2":"Every shortcut can be changed in Settings. On a real Mac you use ⌘Tab instead of the ⌥Tab used on this page (browsers can't catch ⌘Tab).","get2":"Download CmdPocket","a.req":"Free. macOS 14 or later, Apple Silicon.","b.h":"What you can't try here","b.1":"<b>Run with the lid closed</b>: close the lid and the screen turns off while music and downloads keep going.","b.2":"<b>Three-finger swipe</b> on the trackpad to open the window switcher.","b.3":"<b>Real thumbnails</b> of each window in the switcher.","b.4":"<b>First launch</b>: macOS blocks it because the app isn't notarized. Go to System Settings › Privacy &amp; Security, click Open Anyway, then allow Accessibility and Screen Recording.","f.rel":"Release notes","f.guide":"Install guide","f.terms":"Terms","f.priv":"No tracking; online only when you check for updates."};
 const pageNodes=[...document.querySelectorAll("[data-i],[data-ih]")];
 const PAGE_VI=Object.fromEntries(pageNodes.map(n=>[n.dataset.i||n.dataset.ih, n.dataset.i?n.textContent:n.innerHTML]));
 const lb=document.getElementById("lang");
