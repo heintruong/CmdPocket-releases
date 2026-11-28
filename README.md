@@ -30,6 +30,7 @@ Lúc không dùng, nó không tốn lấy một chút CPU nào.
 | ✂️ | **Finder** | ⌘X cắt file, ⌘V chuyển vào thư mục đang mở, như trên Windows. |
 | 📸 | **Chụp màn hình** | Kéo chọn vùng, thêm mũi tên / khung / chữ / làm mờ, ⌘C là ảnh PNG nằm sẵn trong clipboard. |
 | ☕ | **Giữ máy thức** | Giữ màn hình sáng; hoặc gập nắp mà máy vẫn chạy (màn hình tắt, nhạc và tải file không dừng). |
+| 🔑 | **Mã 2FA** | Mã xác thực 2 bước ngay trên Mac, mở bằng Touch ID. Thêm từ ảnh QR, camera hoặc mã xuất từ Google Authenticator. |
 
 Mỗi module bật/tắt riêng. Module tắt thì không chạy gì và phím tắt của nó trả lại cho hệ thống.
 Giao diện tiếng Việt, tự chuyển sang tiếng Anh khi ngôn ngữ hệ thống không phải tiếng Việt.
@@ -79,13 +80,14 @@ CmdPocket viết bằng Swift/AppKit thuần, không Electron, không chạy n�
 
 CmdPocket không kết nối mạng: không theo dõi, không tài khoản, không tự gửi dữ liệu đi đâu.
 Ảnh chụp và ảnh thu nhỏ cửa sổ chỉ nằm trong bộ nhớ hoặc thư mục bạn chọn lưu.
+Mã 2FA được mã hoá bằng khoá trong Secure Enclave của chính máy này, chỉ mở được bằng Touch ID hoặc mật khẩu máy, và tự khoá sau 90 giây.
 
 ## Cài đặt
 
 1. Tải `CmdPocket.zip` ở trang [Releases](../../releases/latest), giải nén, kéo `CmdPocket.app` vào **Applications**.
 2. App ký bằng chứng chỉ tự ký, chưa notarize với Apple, nên lần đầu macOS sẽ chặn. Mở app một lần, rồi vào
    **Cài đặt hệ thống › Quyền riêng tư & Bảo mật**, bấm **Vẫn mở** ở dòng nói về CmdPocket. Chỉ cần làm một lần.
-3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ) và **Ghi màn hình** (chụp màn hình) khi app hỏi.
+3. Cấp quyền **Trợ năng** (phím tắt, cửa sổ), **Ghi màn hình** (chụp màn hình) và **Camera** (quét mã QR 2FA) khi app hỏi.
 4. Icon nằm trên thanh menu. Nếu bị tai thỏ che, mở lại app từ Spotlight để vào Cài đặt.
 5. Muốn dùng **Gập máy vẫn chạy**: lần đầu bật, vào **Cài đặt chung › Mục đăng nhập & tiện ích mở rộng ›
    Cho phép chạy nền** và bật CmdPocket (nhập mật khẩu quản trị).
@@ -136,7 +138,8 @@ rm -rf "$(getconf DARWIN_USER_CACHE_DIR)com.apple.iconservices"; killall iconser
 
 1. Nếu đã dùng **Gập máy vẫn chạy**: tắt công tắc, rồi tắt CmdPocket ở **Cho phép chạy nền**.
 2. Thoát CmdPocket và kéo `CmdPocket.app` vào Thùng rác.
-3. Muốn không để lại gì: xoá `~/Library/Logs/CmdPocket` và `~/Library/Preferences/com.heintruong.cmdpocket.plist`.
+3. Muốn không để lại gì: xoá `~/Library/Logs/CmdPocket`, `~/Library/Application Support/CmdPocket` (kho mã 2FA)
+   và `~/Library/Preferences/com.heintruong.cmdpocket.plist`.
 
 ## Điều khoản
 
