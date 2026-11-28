@@ -103,19 +103,6 @@ rồi bật lại công tắc. Nếu vẫn chưa được, thoát CmdPocket, m�
 
 </details>
 
-<details>
-<summary>Spotlight vẫn hiện icon cũ?</summary>
-
-<br />
-
-Xoá bộ nhớ đệm icon của macOS (Dock và Spotlight sẽ khởi động lại trong giây lát):
-
-```bash
-rm -rf "$(getconf DARWIN_USER_CACHE_DIR)com.apple.iconservices"; killall iconservicesagent Spotlight Dock
-```
-
-</details>
-
 ## Phím tắt mặc định
 
 Đổi được trong **Cài đặt › Phím tắt** (trừ ⌘Tab/⌥Tab và ⌘X/⌘V của Finder).
