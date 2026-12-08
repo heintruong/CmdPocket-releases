@@ -6,7 +6,7 @@
 <title>CmdPocket</title>
 <meta name="description" content="Thử CmdPocket ngay trên trình duyệt: chia cửa sổ, xếp chồng, chuyển cửa sổ, chụp màn hình, cắt/dán trong Finder. App thanh menu miễn phí cho Mac.">
 <meta property="og:title" content="CmdPocket">
-<meta property="og:description" content="App thanh menu miễn phí cho Mac: chia và xếp cửa sổ, chuyển theo từng cửa sổ, chụp màn hình, cắt/dán trong Finder, gập máy vẫn chạy.">
+<meta property="og:description" content="App thanh menu miễn phí cho Mac: chia và xếp cửa sổ, chuyển theo từng cửa sổ, chụp màn hình, cắt/dán trong Finder, gập máy vẫn chạy, mã 2FA mở bằng Touch ID.">
 <meta property="og:image" content="media/popover.png">
 <link rel="icon" href="media/icon.png">
 <style>
@@ -113,14 +113,57 @@ a{color:inherit}
 .pad button.hit{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel)}
 .pad kbd{font:600 12px/1 inherit;padding:4px 6px;border-radius:5px;background:var(--page);border:1px solid var(--line);border-bottom-width:2px;white-space:nowrap}
 
-.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 0 24px;max-width:980px}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
-.about h2{font-size:22px;margin:0 0 8px}
-.about p{margin:0 0 14px;color:var(--muted);max-width:56ch}
-.about ul{margin:0;padding-left:18px;color:var(--muted)}
-.about li{margin:0 0 6px}
-.about li b{color:var(--ink);font-weight:600}
-footer{padding:24px 0 48px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+.note{margin:10px 0 0;color:var(--muted);font-size:14px}
+kbd{font:600 .85em/1 inherit;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--win);color:var(--ink);white-space:nowrap}
+
+/* hero */
+.hero{padding:36px 0 30px;max-width:880px}
+.hero h1{font-size:clamp(30px,4.8vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.hero .sub{font-size:clamp(16px,1.9vw,19px);color:var(--muted);margin:0 0 24px;max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.get.big{padding:12px 22px;font-size:16px;border-radius:11px}
+.cta small{color:var(--muted);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.stats li{padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--win);font-size:14px;color:var(--muted)}
+.stats b{color:var(--ink);font-size:16px;margin-right:5px}
+
+/* sections */
+.sec{padding:88px 0 0}
+.sec>h2{font-size:clamp(24px,3.2vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.sec>.lead{color:var(--muted);margin:0 0 32px;max-width:62ch;font-size:17px}
+.feat{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding:32px 0;border-top:1px solid var(--line)}
+.feat.flip .media{order:-1}
+.feat h3{font-size:22px;line-height:1.25;margin:0 0 10px}
+.feat p{color:var(--muted);margin:0 0 10px}
+.media video{display:block;width:100%;height:auto;border-radius:12px;background:var(--desk);box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,0,0,.14)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--win)}
+.card h3{font-size:18px;margin:0 0 8px}
+.card p{margin:0;color:var(--muted)}
+.card ul{margin:0;padding-left:18px;color:var(--muted)}
+.card li{margin:0 0 8px}.card li:last-child{margin:0}
+.card li b{color:var(--ink);font-weight:600}
+.feat+.cards{padding-top:32px;border-top:1px solid var(--line)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.steps li{counter-increment:s;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--win);color:var(--muted)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin:0 0 10px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+.steps b{color:var(--ink)}
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;list-style:none;display:flex;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:400;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--muted);max-width:68ch}
+.final{margin:96px 0 0;padding:48px 24px;border-radius:18px;text-align:center;background:linear-gradient(160deg,var(--desk),var(--desk2));color:#fff}
+.final img{width:64px;height:64px}
+.final h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.015em;margin:12px 0 8px;text-wrap:balance}
+.final p{margin:0 0 22px;color:rgba(255,255,255,.78)}
+.final .cta{justify-content:center}
+.final small{color:rgba(255,255,255,.7)}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:18px}.feat.flip .media{order:0}.sec{padding-top:64px}}
+footer{padding:28px 0 48px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion: reduce){.win{transition:none}#toast{transition:none}}
 @media (max-width:640px){#desk{height:62vh;min-height:420px}.win .bd{font-size:12px}}
@@ -134,6 +177,22 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     <button class="lang" id="lang" type="button" aria-label="Đổi ngôn ngữ / Switch language">EN</button>
     <a class="get" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get">Tải cho Mac</a>
   </div>
+
+  <header class="hero">
+    <h1 data-i="h.t">Sáu tiện ích dùng hằng ngày trên Mac, gọn trong một icon thanh menu.</h1>
+    <p class="sub" data-i="h.s">Chia cửa sổ, ⌘Tab theo từng cửa sổ, cắt dán file trong Finder, chụp màn hình, gập máy vẫn chạy, mã 2FA. Lúc không dùng thì không tốn chút CPU nào.</p>
+    <div class="cta">
+      <a class="get big" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get2">Tải miễn phí</a>
+      <small data-i="h.req">macOS 14 trở lên · máy chip Apple · không cần đăng ký</small>
+    </div>
+    <ul class="stats">
+      <li data-ih="s.1"><b>0%</b>CPU khi để yên</li>
+      <li data-ih="s.2"><b>~2 MB</b>cả app</li>
+      <li data-ih="s.3"><b>2–7 ms</b>chia một cửa sổ</li>
+      <li data-ih="s.4"><b>Không</b>gửi dữ liệu đi đâu</li>
+    </ul>
+  </header>
+
   <p class="tip" data-i="tip">Đây là một màn hình giả. Bấm vào cửa sổ rồi thử phím tắt thật, hoặc bấm các nút bên dưới.</p>
 
   <div id="desk" tabindex="0" aria-label="Màn hình thử CmdPocket">
@@ -152,25 +211,122 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </div>
 
   <div class="pad" id="pad"></div>
+  <p class="note" data-i="a.p2">Phím tắt nào cũng đổi được trong Cài đặt. Trên máy thật dùng ⌘Tab thay cho ⌥Tab ở trang này (trình duyệt không cho bắt ⌘Tab).</p>
 
-  <div class="about">
-    <div>
-      <h2 data-i="a.h">Trong app thật</h2>
-      <p data-i="a.p1">CmdPocket nằm trên thanh menu và chỉ chạy khi bạn bấm phím. Lúc rảnh nó dùng 0% CPU và khoảng 15–30 MB bộ nhớ; cả app nặng khoảng 2 MB.</p>
-      <p data-i="a.p2">Phím tắt nào cũng đổi được trong Cài đặt. Trên máy thật dùng ⌘Tab thay cho ⌥Tab ở trang này (trình duyệt không cho bắt ⌘Tab).</p>
-      <p><a class="get" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get2">Tải CmdPocket</a></p>
-      <p data-i="a.req" style="font-size:14px">Miễn phí. macOS 14 trở lên, máy Apple Silicon.</p>
+  <section class="sec" id="features">
+    <h2 data-i="m.h">Quay trên máy thật</h2>
+    <p class="lead" data-i="m.p">Module nào không cần thì tắt. Tắt rồi là nó không chạy nữa, phím tắt cũng trả lại cho macOS.</p>
+
+    <div class="feat">
+      <div>
+        <h3 data-i="m1.h">Một cửa sổ làm cột, còn lại xếp chồng</h3>
+        <p data-ih="m1.p"><kbd>⌃⌥→</kbd> đưa cửa sổ thành cột, <kbd>⌃⌥[</kbd> xếp chồng mấy cửa sổ còn lại. Kéo mép cột thì cả chồng co giãn theo.</p>
+        <p data-i="m1.p2">Cửa sổ xếp lệch nhau một chút nên cái nào cũng chừa ra một góc để bấm.</p>
+      </div>
+      <div class="media"><video src="media/cascade.mp4" width="1000" height="626" autoplay muted loop playsinline aria-label="Một cửa sổ thành cột bên phải, các cửa sổ còn lại xếp chồng; kéo mép cột thì cả cụm co giãn theo"></video></div>
     </div>
-    <div>
-      <h2 data-i="b.h">Không thử được ở đây</h2>
-      <ul>
-        <li data-ih="b.1"><b>Gập máy vẫn chạy</b>: gập nắp thì màn hình tắt, nhạc và tải file vẫn chạy.</li>
-        <li data-ih="b.2"><b>Vuốt 3 ngón</b> trên trackpad để mở bảng chuyển cửa sổ.</li>
-        <li data-ih="b.3"><b>Ảnh thu nhỏ thật</b> của từng cửa sổ trong bảng chuyển.</li>
-        <li data-ih="b.4"><b>Lần đầu mở app</b>: macOS chặn vì app chưa notarize. Vào Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật, bấm Vẫn mở, rồi cấp quyền Trợ năng và Ghi màn hình.</li>
-      </ul>
+
+    <div class="feat flip">
+      <div>
+        <h3 data-i="m2.h">⌘Tab theo cửa sổ chứ không theo app</h3>
+        <p data-i="m2.p">Mở ba cửa sổ Chrome thì thấy đủ ba, có ảnh thu nhỏ để biết cái nào là cái nào. Bảng hiện ở màn hình đang có chuột.</p>
+        <p data-i="m2.p2">Không thích bấm phím thì vuốt ngang 3 ngón trên trackpad cũng được.</p>
+      </div>
+      <div class="media"><video src="media/alttab.mp4" width="1000" height="626" autoplay muted loop playsinline aria-label="Bảng chuyển cửa sổ với ảnh thu nhỏ, ô chọn chạy qua từng cửa sổ rồi đưa cửa sổ được chọn lên trước"></video></div>
     </div>
-  </div>
+
+    <div class="feat">
+      <div>
+        <h3 data-i="m3.h">Chụp, vẽ mũi tên, ⌘C</h3>
+        <p data-ih="m3.p"><kbd>⌘⇧1</kbd> rồi kéo chọn vùng. Cần thì thêm mũi tên, khung, chữ, làm mờ. Bấm <kbd>⌘C</kbd> là ảnh nằm sẵn trong clipboard, dán đâu cũng được.</p>
+        <p data-i="m3.p2">Không có cái ảnh xem trước nhảy ra góc màn hình chờ bạn tắt.</p>
+      </div>
+      <div class="media"><video src="media/screenshot.mp4" width="1000" height="626" autoplay muted loop playsinline aria-label="Chọn một vùng màn hình, thêm mũi tên đỏ và chữ, bấm ⌘C rồi dán ảnh vào cửa sổ khác"></video></div>
+    </div>
+
+    <div class="feat flip">
+      <div>
+        <h3 data-i="m4.h">⌘X, ⌘V file trong Finder</h3>
+        <p data-ih="m4.p">Cắt file rồi dán sang thư mục khác, y như bên Windows. Khỏi phải nhớ <kbd>⌘⌥V</kbd>.</p>
+      </div>
+      <div class="media"><video src="media/finder.mp4" width="1100" height="544" autoplay muted loop playsinline aria-label="Chọn hai file trong Finder, ⌘X báo đã cắt 2 mục, ⌘V ở thư mục khác báo đã chuyển 2 mục"></video></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3 data-i="m5.h">☕ Gập máy vẫn chạy</h3>
+        <p data-i="m5.p">Gập nắp thì màn hình tắt, nhưng nhạc vẫn phát, file vẫn tải, không cần cắm màn hình ngoài. Hoặc chỉ giữ cho màn hình khỏi tắt.</p>
+      </div>
+      <div class="card">
+        <h3 data-i="m6.h">🔑 Mã 2FA ngay trên thanh menu</h3>
+        <p data-i="m6.p">Mở bằng Touch ID, bấm vào mã là chép. Thêm mã từ ảnh QR, camera, hoặc chuyển từ Google Authenticator sang.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy">
+    <h2 data-i="p.h">Quyền riêng tư</h2>
+    <p class="lead" data-i="p.p">App này cần khá nhiều quyền, nên nói rõ luôn là dùng vào việc gì.</p>
+    <div class="cards">
+      <div class="card">
+        <h3 data-i="p1.h">Quyền cần cấp</h3>
+        <ul>
+          <li data-ih="p1.1"><b>Trợ năng</b>: để bắt phím tắt và di chuyển cửa sổ.</li>
+          <li data-ih="p1.2"><b>Ghi màn hình</b>: để chụp màn hình và lấy ảnh thu nhỏ cho bảng ⌘Tab.</li>
+          <li data-ih="p1.3"><b>Camera</b>: chỉ dùng lúc quét mã QR 2FA.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-i="p2.h">App không làm</h3>
+        <ul>
+          <li data-ih="p2.1"><b>Không theo dõi</b>, không tài khoản, không gửi gì đi.</li>
+          <li data-ih="p2.2"><b>Không lên mạng</b>, trừ lúc bạn bấm Kiểm tra cập nhật.</li>
+          <li data-ih="p2.3"><b>Ảnh chụp</b> chỉ nằm trên máy bạn.</li>
+          <li data-ih="p2.4"><b>Mã 2FA</b> được mã hoá bằng Secure Enclave của chính máy này, tự khoá sau 90 giây.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <h2 data-i="i.h">Cài đặt</h2>
+    <p class="lead" data-i="i.p">App chưa notarize với Apple nên lần đầu mở, macOS sẽ chặn. Làm bước 2 một lần là xong.</p>
+    <ol class="steps">
+      <li data-ih="i.1"><b>Tải về, giải nén</b>, kéo CmdPocket.app vào thư mục Applications.</li>
+      <li data-ih="i.2"><b>Mở app một lần</b> (sẽ bị chặn), rồi vào Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật, bấm <b>Vẫn mở</b>.</li>
+      <li data-ih="i.3"><b>Cấp quyền</b> Trợ năng và Ghi màn hình khi app hỏi.</li>
+      <li data-ih="i.4"><b>Xong.</b> Icon nằm trên thanh menu. Có bản mới thì vào menu › Kiểm tra cập nhật.</li>
+    </ol>
+  </section>
+
+  <section class="sec faq" id="faq">
+    <h2 data-i="q.h">Hỏi đáp</h2>
+    <details><summary data-i="q1.q">macOS báo không mở được app?</summary>
+      <p data-i="q1.a">Do app tự ký, chưa notarize với Apple. Vào Cài đặt hệ thống › Quyền riêng tư &amp; Bảo mật, kéo xuống chỗ nhắc tới CmdPocket, bấm Vẫn mở. Làm một lần thôi.</p></details>
+    <details><summary data-i="q2.q">Có hao pin không?</summary>
+      <p data-i="q2.a">Không đáng kể. Lúc để yên app dùng 0% CPU và không tự thức dậy chạy ngầm. Nó chỉ chạy khi bạn bấm phím tắt hay mở menu, chiếm khoảng 15–30 MB RAM.</p></details>
+    <details><summary data-i="q3.q">Đang dùng app khác để chia cửa sổ rồi thì sao?</summary>
+      <p data-i="q3.a">Thì tắt module đó trong Cài đặt. Tắt rồi nó không chạy nữa, phím tắt trả lại cho hệ thống. Bạn có thể chỉ dùng mỗi chụp màn hình, hoặc mỗi ⌘X trong Finder.</p></details>
+    <details><summary data-i="q4.q">Mac chip Intel dùng được không?</summary>
+      <p data-i="q4.a">Chưa được. Cần máy chip Apple (M1 trở lên) chạy macOS 14 trở lên.</p></details>
+    <details><summary data-i="q5.q">Cập nhật kiểu gì?</summary>
+      <p data-i="q5.a">Từ bản 1.0.7, mở menu CmdPocket › Kiểm tra cập nhật. App tự tải bản mới, kiểm tra chữ ký rồi cài và mở lại. App không tự kiểm tra ngầm.</p></details>
+    <details><summary data-i="q6.q">Có tốn tiền không?</summary>
+      <p data-i="q6.a">Không. Miễn phí, dùng cho công việc cũng được.</p></details>
+    <details><summary data-i="q7.q">Gỡ app sao cho sạch?</summary>
+      <p data-ih="q7.a">Thoát app rồi kéo CmdPocket.app vào Thùng rác. Muốn sạch hẳn thì xoá thêm <code>~/Library/Application Support/CmdPocket</code>, <code>~/Library/Logs/CmdPocket</code> và file <code>com.heintruong.cmdpocket.plist</code> trong <code>~/Library/Preferences</code>.</p></details>
+  </section>
+
+  <section class="final">
+    <img src="media/icon.png" alt="">
+    <h2 data-i="z.h">Nhẹ trước, đẹp sau.</h2>
+    <p data-i="z.p">Khoảng 2 MB, miễn phí, không cần đăng ký.</p>
+    <div class="cta">
+      <a class="get big" href="https://github.com/heintruong/CmdPocket-releases/releases/latest/download/CmdPocket.zip" data-i="get3">Tải cho Mac</a>
+      <small data-i="z.req">macOS 14+ · chip Apple</small>
+    </div>
+  </section>
+
   <footer>
     <a href="https://github.com/heintruong/CmdPocket-releases/releases" data-i="f.rel">Ghi chú phát hành</a>
     <a href="https://github.com/heintruong/CmdPocket-releases#readme" data-i="f.guide">Hướng dẫn cài đặt</a>
@@ -390,7 +546,7 @@ function tick(){ const d=new Date(); document.getElementById("clock").textConten
 setInterval(tick,30000);
 
 /* ---------- page language ---------- */
-const PAGE_EN={"get":"Download for Mac","tip":"This is a pretend desktop. Click a window and try the real shortcuts, or use the buttons below.","a.h":"In the real app","a.p1":"CmdPocket lives in the menu bar and only runs when you press a key. At rest it uses 0% CPU and about 15–30 MB of memory; the whole app is about 2 MB.","a.p2":"Every shortcut can be changed in Settings. On a real Mac you use ⌘Tab instead of the ⌥Tab used on this page (browsers can't catch ⌘Tab).","get2":"Download CmdPocket","a.req":"Free. macOS 14 or later, Apple Silicon.","b.h":"What you can't try here","b.1":"<b>Run with the lid closed</b>: close the lid and the screen turns off while music and downloads keep going.","b.2":"<b>Three-finger swipe</b> on the trackpad to open the window switcher.","b.3":"<b>Real thumbnails</b> of each window in the switcher.","b.4":"<b>First launch</b>: macOS blocks it because the app isn't notarized. Go to System Settings › Privacy &amp; Security, click Open Anyway, then allow Accessibility and Screen Recording.","f.rel":"Release notes","f.guide":"Install guide","f.terms":"Terms","f.priv":"No tracking; online only when you check for updates."};
+const PAGE_EN={"get": "Download for Mac", "h.t": "The Mac utilities macOS forgot, in one menu bar icon.", "h.s": "Snap and stack windows, ⌘Tab by window, cut and paste files in Finder, annotated screenshots, run with the lid closed, 2FA codes behind Touch ID.", "get2": "Download free", "h.req": "macOS 14 or later · Apple Silicon · no account", "s.1": "<b>0%</b>CPU at rest", "s.2": "<b>~2 MB</b>whole app", "s.3": "<b>2–7 ms</b>to snap a window", "s.4": "<b>0</b>data sent anywhere", "tip": "This is a pretend desktop. Click a window and try the real shortcuts, or use the buttons below.", "a.p2": "Every shortcut can be changed in Settings. On a real Mac you use ⌘Tab instead of the ⌥Tab used on this page (browsers can't catch ⌘Tab).", "m.h": "What it looks like on a real Mac", "m.p": "Every module turns on and off on its own. A module that's off runs nothing, and its shortcuts go back to macOS.", "m1.h": "One column, the rest stacked", "m1.p": "<kbd>⌃⌥→</kbd> turns a window into a column, <kbd>⌃⌥[</kbd> stacks the others. Drag the column edge and the whole stack resizes with it.", "m1.p2": "Stacked windows are offset, so every one keeps a corner you can click.", "m2.h": "⌘Tab by window, not by app", "m2.p": "Thumbnails of every window, shown on the display your pointer is on. Three Chrome windows are three tiles, not one.", "m2.p2": "Or swipe sideways with three fingers on the trackpad.", "m3.h": "Capture, annotate, ⌘C, done", "m3.p": "<kbd>⌘⇧1</kbd>, drag a region, add arrows, boxes, text or blur. <kbd>⌘C</kbd> and the PNG is on your clipboard.", "m3.p2": "No preview thumbnail popping up in the corner for you to dismiss.", "m4.h": "Cut and paste files in Finder", "m4.p": "Cut a file and paste it into another folder, like on Windows. No more remembering <kbd>⌘⌥V</kbd>.", "m5.h": "☕ Run with the lid closed", "m5.p": "Close the lid and the screen turns off while music and downloads keep going, even without an external display. Or just keep the screen on.", "m6.h": "🔑 2FA codes in the menu bar", "m6.p": "Unlock with Touch ID, click to copy a code. Add codes from a QR image, the camera, or a Google Authenticator export.", "p.h": "What it does on your Mac, and what it doesn't", "p.p": "Shortcut and screenshot apps need broad permissions, so you should know exactly what they're used for.", "p1.h": "Permissions it asks for, and why", "p1.1": "<b>Accessibility</b>: to hear shortcuts and move windows.", "p1.2": "<b>Screen Recording</b>: for the region you capture and the ⌘Tab thumbnails.", "p1.3": "<b>Camera</b>: only when you scan a 2FA QR code.", "p2.h": "What it never does", "p2.1": "<b>No tracking</b>, no account, nothing sent anywhere on its own.", "p2.2": "<b>Online only</b> when you click Check for Updates (it asks GitHub for the latest release).", "p2.3": "<b>Screenshots</b> stay in memory or the folder you choose.", "p2.4": "<b>2FA codes</b> are encrypted with this Mac's Secure Enclave key and lock after 90 seconds.", "i.h": "Installed in a minute", "i.p": "The app isn't notarized with Apple, so macOS blocks it the first time. Step 2 is a one-off.", "i.1": "<b>Download and unzip</b> CmdPocket.zip, drag CmdPocket.app into Applications.", "i.2": "<b>Open it once</b>, then go to System Settings › Privacy &amp; Security and click <b>Open Anyway</b>.", "i.3": "<b>Allow</b> Accessibility and Screen Recording when asked.", "i.4": "<b>Done.</b> The icon is in your menu bar. Update later from the menu › Check for Updates.", "q.h": "Questions", "q1.q": "macOS says it can't verify the developer?", "q1.a": "That's expected: the app is self-signed, not notarized. Open System Settings › Privacy & Security, scroll to the line about CmdPocket and click Open Anyway. You only do this once.", "q2.q": "Does it drain the battery?", "q2.a": "At rest CmdPocket uses 0% CPU and never wakes the CPU on a timer. It only runs when you press a shortcut or open the menu, and takes about 15–30 MB of memory.", "q3.q": "I already use another app for snapping or switching windows.", "q3.a": "Turn the overlapping module off in Settings: a module that's off runs nothing and gives its shortcuts back to macOS. You can use just screenshots, or just ⌘X in Finder.", "q4.q": "Does it run on Intel Macs?", "q4.a": "No. CmdPocket needs macOS 14 or later on Apple Silicon (M1 and newer).", "q5.q": "How do updates work?", "q5.a": "From 1.0.7, open the CmdPocket menu › Check for Updates. It downloads the new version, installs it only if it's signed with the same certificate as the running copy, and relaunches. Nothing checks in the background.", "q6.q": "Does CmdPocket cost anything?", "q6.a": "No. CmdPocket is free, including for work.", "q7.q": "How do I uninstall it completely?", "q7.a": "Quit the app and drag CmdPocket.app to the Trash. To leave nothing behind, also delete <code>~/Library/Application Support/CmdPocket</code>, <code>~/Library/Logs/CmdPocket</code> and <code>com.heintruong.cmdpocket.plist</code> in <code>~/Library/Preferences</code>.", "z.h": "Light first, pretty second.", "z.p": "About 2 MB, free, no account.", "get3": "Download for Mac", "z.req": "macOS 14+ · Apple Silicon", "f.rel": "Release notes", "f.guide": "Install guide", "f.terms": "Terms", "f.priv": "No tracking; online only when you check for updates."};
 const pageNodes=[...document.querySelectorAll("[data-i],[data-ih]")];
 const PAGE_VI=Object.fromEntries(pageNodes.map(n=>[n.dataset.i||n.dataset.ih, n.dataset.i?n.textContent:n.innerHTML]));
 const lb=document.getElementById("lang");
@@ -398,6 +554,7 @@ function setLang(l){ lang=l; const d=l==="en"?PAGE_EN:PAGE_VI; pageNodes.forEach
   document.documentElement.lang=l; lb.textContent=l==="en"?"VI":"EN"; text(); drawPad(); if(menu.classList.contains("on")) drawMenu(); tick(); try{localStorage.setItem("lang",l)}catch(e){} }
 lb.addEventListener("click",()=>setLang(lang==="en"?"vi":"en"));
 
+if(matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach(v=>{v.pause();v.controls=true;});
 build();
 let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(saved||((navigator.language||"").toLowerCase().startsWith("vi")?"vi":"en"));
