@@ -13,7 +13,7 @@ Lúc không dùng, nó không tốn lấy một chút CPU nào.
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1c1d21?style=flat-square&logo=apple&logoColor=white)](#cài-đặt)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-arm64-1c1d21?style=flat-square)](#cài-đặt)
 [![Dung lượng](https://img.shields.io/badge/dung_l%C6%B0%E1%BB%A3ng-~2_MB-1c1d21?style=flat-square)](#hiệu-năng)
-[![Freeware](https://img.shields.io/badge/gi%E1%BA%A5y_ph%C3%A9p-freeware-3b5bdb?style=flat-square)](LICENSE)
+[![MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
 <br />
 
@@ -130,10 +130,10 @@ rồi bật lại công tắc. Nếu vẫn chưa được, thoát CmdPocket, m�
 3. Muốn không để lại gì: xoá `~/Library/Logs/CmdPocket`, `~/Library/Application Support/CmdPocket` (kho mã 2FA)
    và `~/Library/Preferences/com.heintruong.cmdpocket.plist`.
 
-## Điều khoản
+## Giấy phép
 
-CmdPocket là phần mềm **miễn phí, mã nguồn đóng**: dùng tự do, kể cả cho công việc; không được sửa, dịch ngược
-hay phát tán lại. Xem [LICENSE](LICENSE). Repo này chỉ chứa bản phát hành.
+CmdPocket **miễn phí, mã nguồn mở** theo giấy phép [MIT](LICENSE). Mã nguồn: [heintruong/CmdPocket](https://github.com/heintruong/CmdPocket).
+Repo này chỉ chứa bản phát hành.
 
 <br />
 

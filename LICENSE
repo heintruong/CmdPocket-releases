@@ -1,32 +1,21 @@
-CmdPocket — Freeware License
-Copyright (c) 2026 Hein Truong. All rights reserved.
+MIT License
 
-1. Grant. You may download, install and use CmdPocket free of charge, for personal or
-   commercial purposes, on any number of Macs you own or control.
+Copyright (c) 2026 Hein Truong
 
-2. Restrictions. You may not:
-   a) modify, adapt, translate or create derivative works of CmdPocket;
-   b) reverse engineer, decompile or disassemble it, except where applicable law
-      expressly permits this despite this restriction;
-   c) sell, rent, lease or sublicense it, or bundle it with a paid product;
-   d) redistribute it, modified or not, except by linking to the official releases page
-      at https://github.com/heintruong/CmdPocket-releases;
-   e) remove or alter any copyright notice.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. Ownership. CmdPocket is licensed, not sold. All rights not expressly granted are reserved.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-4. No warranty. CmdPocket is provided "AS IS", without warranty of any kind, express or
-   implied, including merchantability, fitness for a particular purpose and
-   non-infringement.
-
-5. Limitation of liability. In no event shall the author be liable for any claim, damages
-   or other liability arising from the use of, or inability to use, CmdPocket.
-
-6. Termination. This license ends automatically if you break any of its terms; you must
-   then delete all copies.
-
----
-
-Tóm tắt (không thay thế bản tiếng Anh ở trên): được tải và dùng miễn phí, kể cả cho công
-việc; không được sửa, dịch ngược, bán lại hay phát tán lại (chỉ được chia sẻ đường link trang
-Releases chính thức); không có bảo hành.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
