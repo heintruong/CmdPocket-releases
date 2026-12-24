@@ -40,8 +40,9 @@ Giao diện tiếng Việt, tự chuyển sang tiếng Anh khi ngôn ngữ hệ 
 ### Chia cột rồi xếp chồng phần còn lại
 
 ⌃⌥→ đưa một cửa sổ thành cột, ⌃⌥[ xếp chồng các cửa sổ khác. ⌃⌥= / ⌃⌥- hoặc kéo mép cột để chỉnh tỉ lệ,
-cụm cửa sổ tự co giãn theo. Các cửa sổ xếp chéo, lệch nhau 32 pt, nên cửa sổ nào cũng chừa một góc để click,
-kể cả khi bạn đưa cửa sổ phía sau lên trước.
+cụm cửa sổ tự co giãn theo. Các cửa sổ xếp chéo, lệch nhau ít nhất 48 pt, nên cửa sổ nào cũng chừa một góc để click,
+kể cả khi bạn đưa cửa sổ phía sau lên trước. Trên màn hình lớn, cửa sổ dừng ở 1440 × 900 pt và chồng trải từ góc này
+sang góc đối diện. Kích thước tối đa và mép lộ ra chỉnh được trong **Cài đặt › Cửa sổ**.
 
 <p align="center"><img src="media/cascade.gif" alt="Một cửa sổ được đưa thành cột bên phải, các cửa sổ còn lại xếp chồng ở phần còn lại; kéo mép cột thì cụm cửa sổ co giãn theo" width="860" /></p>
 
